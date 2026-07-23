@@ -17,9 +17,9 @@ import (
 func main() {
 	log.SetFlags(0)
 
-	clientID, err := mfp.NewIdentity()
+	clientID, err := mfp.RandomIdentity()
 	must(err)
-	serverID, err := mfp.NewIdentity()
+	serverID, err := mfp.RandomIdentity()
 	must(err)
 	// Both servers know each other's public keys (the federation membership).
 	known := mfp.NewKeySet(clientID.Public(), serverID.Public())

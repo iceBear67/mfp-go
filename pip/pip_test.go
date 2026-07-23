@@ -12,7 +12,7 @@ import (
 )
 
 func TestProfileRoundTrip(t *testing.T) {
-	guarantor, _ := mfp.NewIdentity()
+	guarantor, _ := mfp.RandomIdentity()
 	extData := bytes.Repeat([]byte{0x11}, 4096)
 	prof := &pip.PlayerProfile{
 		Name:    "Notch",
@@ -46,7 +46,7 @@ func TestProfileRoundTrip(t *testing.T) {
 }
 
 func TestMarshalDeterministic(t *testing.T) {
-	g, _ := mfp.NewIdentity()
+	g, _ := mfp.RandomIdentity()
 	prof := &pip.PlayerProfile{
 		Name: "A",
 		Extensions: map[string]pip.ExtensionSignature{
@@ -62,8 +62,8 @@ func TestMarshalDeterministic(t *testing.T) {
 }
 
 func TestRedirectionTokenIssueVerify(t *testing.T) {
-	gateway, _ := mfp.NewIdentity()
-	dest, _ := mfp.NewIdentity()
+	gateway, _ := mfp.RandomIdentity()
+	dest, _ := mfp.RandomIdentity()
 	now := time.Unix(1_700_000_000, 0)
 
 	tok, err := pip.Issue(gateway, pip.TokenParams{
@@ -99,7 +99,7 @@ func TestRedirectionTokenIssueVerify(t *testing.T) {
 		t.Fatalf("verify: %v", err)
 	}
 	// Wrong recipient must fail the target check.
-	other, _ := mfp.NewIdentity()
+	other, _ := mfp.RandomIdentity()
 	if err := parsed.Verify(pip.VerifyParams{
 		Recipient: other,
 		Known:     mfp.NewKeySet(gateway.Public()),

@@ -12,7 +12,7 @@ import (
 func TestServerKeysRoundTrip(t *testing.T) {
 	var ids []mfp.PublicKey
 	for i := 0; i < 3; i++ {
-		id, _ := mfp.NewIdentity()
+		id, _ := mfp.RandomIdentity()
 		ids = append(ids, id.Public())
 	}
 	payload, err := gateway.EncodeServerKeys(ids)
@@ -44,7 +44,7 @@ func TestServerKeysRoundTrip(t *testing.T) {
 }
 
 func TestSecureConnectionRoundTrip(t *testing.T) {
-	server, _ := mfp.NewIdentity()
+	server, _ := mfp.RandomIdentity()
 	rsaPub := bytes.Repeat([]byte{0xAB}, 162) // stand-in for a DER RSA public key
 
 	req := gateway.BuildEncryptionRequest(server, rsaPub)

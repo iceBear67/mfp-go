@@ -15,11 +15,11 @@ func fixedNow() time.Time { return time.Unix(1_700_000_000, 0) }
 
 func handshakePair(t *testing.T, cfgMut func(client, server *rtdp.Config)) (*rtdp.Session, *rtdp.Session, *mfp.Identity, *mfp.Identity) {
 	t.Helper()
-	clientID, err := mfp.NewIdentity()
+	clientID, err := mfp.RandomIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
-	serverID, err := mfp.NewIdentity()
+	serverID, err := mfp.RandomIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -157,8 +157,8 @@ func TestDeriveKeysDeterministicAndDirectional(t *testing.T) {
 }
 
 func TestHandshakeRejectsUnknownPeer(t *testing.T) {
-	clientID, _ := mfp.NewIdentity()
-	serverID, _ := mfp.NewIdentity()
+	clientID, _ := mfp.RandomIdentity()
+	serverID, _ := mfp.RandomIdentity()
 	// Server does not know the client.
 	serverKnown := mfp.NewKeySet(serverID.Public())
 	clientKnown := mfp.NewKeySet(clientID.Public(), serverID.Public())

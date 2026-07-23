@@ -26,9 +26,9 @@ import (
 func main() {
 	log.SetFlags(0)
 
-	gateway, _ := mfp.NewIdentity()     // signs redirection tokens
-	source, _ := mfp.NewIdentity()      // where the player is coming from
-	destination, _ := mfp.NewIdentity() // where the player is going
+	gateway, _ := mfp.RandomIdentity()     // signs redirection tokens
+	source, _ := mfp.RandomIdentity()      // where the player is coming from
+	destination, _ := mfp.RandomIdentity() // where the player is going
 	known := mfp.NewKeySet(gateway.Public(), source.Public(), destination.Public())
 
 	// 1. Gateway issues a Redirection Token addressed to the destination.

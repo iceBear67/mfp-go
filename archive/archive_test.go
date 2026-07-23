@@ -16,7 +16,7 @@ import (
 )
 
 func TestXSignatureRoundTrip(t *testing.T) {
-	id, _ := mfp.NewIdentity()
+	id, _ := mfp.RandomIdentity()
 	data := []byte(`{"hello":"world"}`)
 	now := time.Unix(1_700_000_000, 0)
 
@@ -98,7 +98,7 @@ func (m *memStore) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func TestClientPutGetDelete(t *testing.T) {
-	id, _ := mfp.NewIdentity()
+	id, _ := mfp.RandomIdentity()
 	store := &memStore{
 		known: mfp.NewKeySet(id.Public()),
 		data:  map[string]map[string]archive.Record{},
@@ -142,8 +142,8 @@ func TestClientPutGetDelete(t *testing.T) {
 }
 
 func TestClientForbiddenOnBadSignature(t *testing.T) {
-	signer, _ := mfp.NewIdentity()
-	stranger, _ := mfp.NewIdentity()
+	signer, _ := mfp.RandomIdentity()
+	stranger, _ := mfp.RandomIdentity()
 	store := &memStore{
 		known: mfp.NewKeySet(signer.Public()), // stranger is not trusted
 		data:  map[string]map[string]archive.Record{},

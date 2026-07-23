@@ -13,8 +13,8 @@ import (
 
 func TestReceiptHandshake(t *testing.T) {
 	// dest is the destination server (drives the receipt); src is the source.
-	destID, _ := mfp.NewIdentity()
-	srcID, _ := mfp.NewIdentity()
+	destID, _ := mfp.RandomIdentity()
+	srcID, _ := mfp.RandomIdentity()
 	known := mfp.NewKeySet(destID.Public(), srcID.Public())
 	now := func() time.Time { return time.Unix(1_700_000_000, 0) }
 

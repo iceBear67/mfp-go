@@ -12,7 +12,7 @@ import (
 
 func mustIdentity(t *testing.T) *mfp.Identity {
 	t.Helper()
-	id, err := mfp.NewIdentity()
+	id, err := mfp.RandomIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}

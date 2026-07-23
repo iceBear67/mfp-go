@@ -39,16 +39,16 @@ var (
 //
 // An Identity is safe for concurrent use; it holds only immutable key material.
 type Identity struct {
-	priv ed25519.PrivateKey
+	PrivateKey ed25519.PrivateKey
 }
 
-// NewIdentity generates a fresh random Identity using crypto/rand.
-func NewIdentity() (*Identity, error) {
+// RandomIdentity generates a fresh random Identity using crypto/rand.
+func RandomIdentity() (*Identity, error) {
 	_, priv, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
 		return nil, err
 	}
-	return &Identity{priv: priv}, nil
+	return &Identity{PrivateKey: priv}, nil
 }
 
 // IdentityFromSeed builds an Identity from a 32-byte ed25519 seed, matching the
@@ -58,23 +58,23 @@ func IdentityFromSeed(seed []byte) (*Identity, error) {
 	if len(seed) != SeedSize {
 		return nil, fmt.Errorf("%w: seed is %d bytes, want %d", ErrKeySize, len(seed), SeedSize)
 	}
-	return &Identity{priv: ed25519.NewKeyFromSeed(seed)}, nil
+	return &Identity{PrivateKey: ed25519.NewKeyFromSeed(seed)}, nil
 }
 
 // Public returns the federation public key derived from this Identity.
 func (id *Identity) Public() PublicKey {
-	return id.priv.Public().(ed25519.PublicKey)
+	return id.PrivateKey.Public().(ed25519.PublicKey)
 }
 
 // Seed returns the 32-byte seed backing this Identity. Treat it as secret.
 func (id *Identity) Seed() []byte {
-	return id.priv.Seed()
+	return id.PrivateKey.Seed()
 }
 
 // Sign produces an ed25519 signature over message as described in
 // RFC 8032 §5.1.6. The returned slice is always [SignatureSize] bytes.
 func (id *Identity) Sign(message []byte) []byte {
-	return ed25519.Sign(id.priv, message)
+	return ed25519.Sign(id.PrivateKey, message)
 }
 
 // Verify checks an ed25519 signature (RFC 8032 §5.1.7) of message against pub.
