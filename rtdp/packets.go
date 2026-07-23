@@ -65,6 +65,7 @@ func (p *PeerAuthHello) marshalPayload() ([]byte, error) {
 		return nil, fmt.Errorf("%w: auth hello signature must be %d bytes", mfp.ErrSignatureSize, mfp.SignatureSize)
 	}
 	w := wire.NewWriter()
+	w.Raw([]byte{109, 102, 112})
 	w.Raw(p.LocalKey)
 	w.Raw(p.TargetKey)
 	w.Raw(p.LocalEphemeral)
@@ -77,6 +78,11 @@ func parsePeerAuthHello(b []byte) (*PeerAuthHello, error) {
 	r := wire.NewReader(b)
 	var p PeerAuthHello
 	var err error
+	var magicNum []byte
+	if magicNum, err = r.Bytes(3); err != nil ||
+		(magicNum[0] != 109 && magicNum[1] != 102 && magicNum[2] != 112) {
+		return nil, err
+	}
 	if p.LocalKey, err = r.Bytes(mfp.PublicKeySize); err != nil {
 		return nil, err
 	}
